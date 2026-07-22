@@ -1,49 +1,63 @@
 package com.jobtracker.jobtracker.controller;
 
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.jobtracker.jobtracker.entity.Job;
+import com.jobtracker.jobtracker.service.JobService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
 
+import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 
 @RestController
+@RequestMapping("/jobs")
 public class JobController {
 
-    @GetMapping("/companies")
-    public List<String> getCompanies() {
-        return List.of("Google", "Microsoft", "Amazon", "Facebook");
+    private final JobService service;
+
+    public JobController(JobService service) {
+        this.service = service;
     }
 
-    @GetMapping("/health")
-    public Map<String, String> health() {
-        return Map.of("status", "UP");
+    @GetMapping
+    public List<Job> getJobs() {
+        return service.getAllJobs();
     }
 
-    @GetMapping("/jobs")
-    public List<Map<String, Object>> getJobs() {
-
-        return List.of(
-            Map.of(
-                "id", 1,
-                "company", "Google",
-                "position", "Software Engineer"
-            ),
-            Map.of(
-                "id", 2,
-                "company", "Microsoft",
-                "position", "Backend Developer"
-            ),
-            Map.of(
-                "id", 3,
-                "company", "Amazon",
-                "position", "Data Scientist"
-            ),
-            Map.of(
-                "id", 4,
-                "company", "Facebook",
-                "position", "Frontend Developer"
-            )
-        );
+    @GetMapping("/{id}")
+    public ResponseEntity<Job> getJobById(@PathVariable Long id) {
+        return service.getJobById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
     }
-    
+
+    @PostMapping
+    public ResponseEntity<?> createJobs(@RequestBody Object payload) {
+        if (payload instanceof List<?> list) {
+            List<Job> jobs = new ArrayList<>();
+            for (Object item : list) {
+                if (item instanceof Job job) {
+                    jobs.add(job);
+                } else {
+                    return ResponseEntity.badRequest().body("Each item must be a valid job object");
+                }
+            }
+            return ResponseEntity.ok(service.saveJobs(jobs));
+        }
+
+        if (payload instanceof Job job) {
+            return ResponseEntity.ok(service.saveJob(job));
+        }
+
+        return ResponseEntity.badRequest().body("Request body must be a job object or a list of job objects");
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deleteJob(@PathVariable Long id) {
+        if (service.getJobById(id).isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        service.deleteJob(id);
+        return ResponseEntity.noContent().build();
+    }
 }
