@@ -2,6 +2,20 @@
 
 Orbit is a full-stack job-search command center built with **Spring Boot 4**, **Java 21**, **PostgreSQL**, **React 19**, and **TypeScript**. It turns a basic application list into a responsive dashboard with live analytics, a drag-and-drop hiring pipeline, powerful filtering, and complete application management.
 
+## Product preview
+
+### Overview dashboard
+
+![Orbit overview dashboard](frontend/public/Orbit-overview.png)
+
+### Hiring pipeline
+
+![Orbit drag-and-drop hiring pipeline](frontend/public/Orbit-pipeline.png)
+
+### Applications library
+
+![Orbit applications library](frontend/public/Orbit-application.png)
+
 ## Highlights
 
 - Premium responsive dark dashboard with live pipeline metrics
