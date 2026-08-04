@@ -1,0 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
+
+:root{font-family:'DM Sans',sans-serif;color:#edf0f7;background:#070a12;font-synthesis:none;text-rendering:optimizeLegibility;--bg:#070a12;--surface:#0e121d;--surface-2:#131824;--line:#222839;--muted:#858da3;--text:#f4f6fb;--violet:#8374f8;--cyan:#40bfd8;--green:#43d69f;--amber:#f2aa4b;--red:#ef7382}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(circle at 85% 5%,rgba(92,79,210,.12),transparent 25%),var(--bg)}button,input,select,textarea{font:inherit}button,a{ -webkit-tap-highlight-color:transparent}button{color:inherit}a{text-decoration:none;color:inherit}::selection{background:#7465e7;color:white}::-webkit-scrollbar{width:9px;height:9px}::-webkit-scrollbar-track{background:#090c14}::-webkit-scrollbar-thumb{background:#293047;border-radius:20px}
+.spin{animation:spin 1s linear infinite}@keyframes spin{to{transform:rotate(360deg)}}

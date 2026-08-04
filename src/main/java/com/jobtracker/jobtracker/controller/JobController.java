@@ -1,63 +1,56 @@
 package com.jobtracker.jobtracker.controller;
 
-import com.jobtracker.jobtracker.entity.Job;
+import com.jobtracker.jobtracker.dto.*;
+import com.jobtracker.jobtracker.entity.JobStatus;
+import com.jobtracker.jobtracker.entity.WorkMode;
 import com.jobtracker.jobtracker.service.JobService;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
-@RequestMapping("/jobs")
+@RequestMapping("/api/jobs")
 public class JobController {
-
     private final JobService service;
 
-    public JobController(JobService service) {
-        this.service = service;
-    }
+    public JobController(JobService service) { this.service = service; }
 
     @GetMapping
-    public List<Job> getJobs() {
-        return service.getAllJobs();
+    public List<JobResponse> getJobs(
+            @RequestParam(required = false) String query,
+            @RequestParam(required = false) JobStatus status,
+            @RequestParam(required = false) WorkMode workMode,
+            @RequestParam(required = false) String sort) {
+        return service.getAllJobs(query, status, workMode, sort);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Job> getJobById(@PathVariable Long id) {
-        return service.getJobById(id)
-                .map(ResponseEntity::ok)
-                .orElseGet(() -> ResponseEntity.notFound().build());
-    }
+    public JobResponse getJobById(@PathVariable Long id) { return service.getJobById(id); }
 
     @PostMapping
-    public ResponseEntity<?> createJobs(@RequestBody Object payload) {
-        if (payload instanceof List<?> list) {
-            List<Job> jobs = new ArrayList<>();
-            for (Object item : list) {
-                if (item instanceof Job job) {
-                    jobs.add(job);
-                } else {
-                    return ResponseEntity.badRequest().body("Each item must be a valid job object");
-                }
-            }
-            return ResponseEntity.ok(service.saveJobs(jobs));
-        }
+    public ResponseEntity<JobResponse> createJob(@Valid @RequestBody JobRequest request) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.createJob(request));
+    }
 
-        if (payload instanceof Job job) {
-            return ResponseEntity.ok(service.saveJob(job));
-        }
+    @PutMapping("/{id}")
+    public JobResponse updateJob(@PathVariable Long id, @Valid @RequestBody JobRequest request) {
+        return service.updateJob(id, request);
+    }
 
-        return ResponseEntity.badRequest().body("Request body must be a job object or a list of job objects");
+    @PatchMapping("/{id}/status")
+    public JobResponse updateStatus(@PathVariable Long id, @Valid @RequestBody StatusUpdateRequest request) {
+        return service.updateStatus(id, request.status());
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteJob(@PathVariable Long id) {
-        if (service.getJobById(id).isEmpty()) {
-            return ResponseEntity.notFound().build();
-        }
-
         service.deleteJob(id);
         return ResponseEntity.noContent().build();
     }
+
+    @GetMapping("/stats")
+    public DashboardStats getDashboardStats() { return service.getDashboardStats(); }
 }
