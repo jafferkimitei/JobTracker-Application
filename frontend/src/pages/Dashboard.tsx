@@ -1,4 +1,4 @@
-import { ArrowUpRight, BriefcaseBusiness, CalendarClock, CheckCircle2, MessageSquareText, Sparkles, Target } from 'lucide-react'
+import { ArrowUpRight, BriefcaseBusiness, CalendarClock, CheckCircle2, MessageSquareText, Target } from 'lucide-react'
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import { useStats } from '../hooks/useJobs'
 import { formatDate, formatSalary, initials, statusLabels } from '../lib/format'
@@ -22,7 +22,7 @@ export function Dashboard({ onOpenJob }: { onOpenJob: (job: Job) => void }) {
   ]
 
   return <div className="dashboard page-enter">
-    <section className="welcome"><div><span className="eyebrow"><Sparkles size={14} /> Tuesday momentum</span><h2>Good morning, Jaffer.</h2><p>Your pipeline has <strong>{data.activeApplications} active opportunities</strong>. Keep your focus on the conversations closest to an offer.</p></div><div className="welcome__orb"><span>{data.interviewRate}%</span><small>Interview<br />conversion</small></div></section>
+    <section className="welcome"><div><span className="eyebrow"> Tuesday momentum</span><h2>Good morning, Jaffer.</h2><p>Your pipeline has <strong>{data.activeApplications} active opportunities</strong>. Keep your focus on the conversations closest to an offer.</p></div><div className="welcome__orb"><span>{data.interviewRate}%</span><small>Interview<br />conversion</small></div></section>
     <section className="metric-grid">{metrics.map(({ label, value, note, icon: Icon, tone }) => <article className="metric-card" key={label}><div className={`metric-card__icon metric-card__icon--${tone}`}><Icon /></div><div><span>{label}</span><strong>{value}</strong><small>{note}</small></div><ArrowUpRight className="metric-card__arrow" size={17} /></article>)}</section>
     <section className="dashboard-grid">
       <article className="panel chart-panel"><PanelHeader title="Application momentum" subtitle="A seven-week view of your outreach" badge="+18% this month" /><div className="chart-wrap"><ResponsiveContainer width="100%" height="100%"><AreaChart data={trend} margin={{ top: 10, right: 5, left: -25, bottom: 0 }}><defs><linearGradient id="area" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#8071f7" stopOpacity={0.5} /><stop offset="100%" stopColor="#8071f7" stopOpacity={0} /></linearGradient></defs><CartesianGrid stroke="#222838" vertical={false} strokeDasharray="4 6" /><XAxis dataKey="week" axisLine={false} tickLine={false} tick={{ fill: '#778099', fontSize: 12 }} /><YAxis axisLine={false} tickLine={false} tick={{ fill: '#778099', fontSize: 12 }} /><Tooltip contentStyle={{ background: '#111521', border: '1px solid #292f42', borderRadius: 12 }} /><Area type="monotone" dataKey="applications" stroke="#8b7cf7" strokeWidth={3} fill="url(#area)" /></AreaChart></ResponsiveContainer></div></article>
